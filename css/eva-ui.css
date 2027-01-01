@@ -1,0 +1,140 @@
+/* EVA-02 / Asuka subtle UI layer for Keler-Blog (loaded via injector.head_end) */
+
+:root {
+  --eva-vermilion: #e63926;
+  --eva-amber: #f26430;
+  --eva-gold: #f59e0b;
+  --eva-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Preloader: crisp EVA-02 reticle & letter-spaced sync label */
+#loader .loading-taichi img {
+  width: 112px;
+  height: 112px;
+  opacity: 0.85;
+  filter: invert(27%) sepia(84%) saturate(2900%) hue-rotate(351deg) brightness(96%) contrast(92%);
+}
+[data-theme="dark"] #loader .loading-bg {
+  background-color: rgba(18, 20, 26, 0.92);
+}
+#loader .spinner-box .loading-word {
+  letter-spacing: 0.16em;
+  font-family: var(--eva-mono), sans-serif;
+  font-weight: 700;
+}
+
+/* Top nav EVA pilot icons: polished rounded frames instead of bare squares */
+#header-nav .main-nav-icon,
+#header-nav .main-nav-link-wrap img,
+.main-nav-icon.icon img {
+  border-radius: 6px;
+}
+#header-nav .main-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+}
+#header-nav .main-nav-link-wrap:hover .main-nav-icon {
+  border-color: var(--eva-amber);
+  box-shadow: 0 0 10px rgba(242, 100, 48, 0.45);
+  transform: translateY(-1px);
+}
+
+/* Subtle header title & subtitle polish */
+#header-title h1 {
+  letter-spacing: 0.06em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+#subtitle-wrap #subtitle {
+  letter-spacing: 0.1em;
+}
+
+/* Replace wavy Touhou footer divider with sleek NERV diagonal hazard hairline */
+.footer-line {
+  height: 4px !important;
+  opacity: 0.45 !important;
+  filter: none !important;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--red-1),
+    var(--red-1) 8px,
+    transparent 8px,
+    transparent 16px
+  ) !important;
+  background-size: 22.6px 4px !important;
+  animation: none !important;
+}
+#footer:hover .footer-line {
+  opacity: 0.72 !important;
+}
+
+/* Subtle EVA-02 vermilion-to-orange top accent hairline on cards & widgets */
+.post-wrap,
+.article-inner,
+.sidebar-wrapper .widget-wrap,
+.sidebar-author {
+  position: relative;
+  border-radius: 6px !important;
+}
+.post-wrap::before,
+.article-inner::before,
+.sidebar-wrapper .widget-wrap::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--red-0), var(--red-2), transparent 85%);
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* Sharper industrial chamfer tone on tags, categories, and blockquotes */
+.article-category-link,
+.article-tag-list-link,
+.tagcloud-wrap a {
+  border-radius: 4px !important;
+}
+.article-entry blockquote {
+  border-left: 3px solid var(--red-1) !important;
+  background: var(--red-5-5);
+}
+[data-theme="dark"] .article-entry blockquote {
+  background: rgba(230, 57, 38, 0.08);
+}
+
+/* Back-to-top button: octagonal EVA-02 badge vibe */
+.sidebar-top {
+  border-radius: 10px !important;
+  border: 1px solid rgba(230, 57, 38, 0.35);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.sidebar-top:hover {
+  border-color: var(--red-1);
+  box-shadow: 0 0 14px rgba(230, 57, 38, 0.42) !important;
+  transform: translateY(-2px);
+}
+.sidebar-top .sidebar-top-taichi {
+  border-radius: 0 !important;
+  transform: scale(0.76);
+}
+.sidebar-top .sidebar-top-taichi.rotate {
+  animation: rotate-all 10s linear infinite !important;
+}
+
+/* Slower, calmer reticle spin in footer */
+#footer-info .footer-info-sep.rotate {
+  animation: rotate-all 10s linear infinite !important;
+}
+
+/* Soften watermark on 404/search popup */
+.reimu-bg {
+  opacity: 0.22;
+}
