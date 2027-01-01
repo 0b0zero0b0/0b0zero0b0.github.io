@@ -43,6 +43,7 @@ html:root[data-theme="dark"] {
 html[data-eva-pilot="asuka"],
 #eva-cutin[data-eva-pilot="asuka"] {
   --eva-badge: "UNIT-02 // ASUKA LANGLEY";
+  --eva-whisper: "今天也要漂亮地赢一次。";
   --eva-dot: #f26430;
   --eva-text: #a81f16;
   --red-0: #b8251a;
@@ -76,6 +77,7 @@ html[data-eva-pilot="asuka"][data-theme="dark"] {
 html[data-eva-pilot="rei"],
 #eva-cutin[data-eva-pilot="rei"] {
   --eva-badge: "UNIT-00 // REI AYANAMI";
+  --eva-whisper: "这里很安静，可以多待一会儿。";
   --eva-dot: #7ec8f2;
   --eva-text: #104f7d;
   --red-0: #145b8f;
@@ -109,6 +111,7 @@ html[data-eva-pilot="rei"][data-theme="dark"] {
 html[data-eva-pilot="shinji"],
 #eva-cutin[data-eva-pilot="shinji"] {
   --eva-badge: "UNIT-01 // SHINJI IKARI";
+  --eva-whisper: "慢一点走，也没关系。";
   --eva-dot: #3bbf78;
   --eva-text: #44227a;
   --red-0: #4c2a85;
@@ -142,6 +145,7 @@ html[data-eva-pilot="shinji"][data-theme="dark"] {
 html[data-eva-pilot="kaworu"],
 #eva-cutin[data-eva-pilot="kaworu"] {
   --eva-badge: "UNIT-13 // KAWORU NAGISA";
+  --eva-whisper: "很高兴，在这里遇见你。";
   --eva-dot: #c94a6a;
   --eva-text: #2a3968;
   --red-0: #344475;
@@ -859,7 +863,7 @@ button:focus-visible {
   content: var(--eva-badge);
   display: inline-block;
   margin-top: 12px;
-  padding: 3px 10px 3px 22px;
+  padding: 3px 12px 3px 22px;
   font-family: var(--eva-mono);
   font-size: 11px;
   font-weight: 700;
@@ -871,6 +875,56 @@ button:focus-visible {
   border: 1px solid var(--red-2);
   border-radius: 4px;
   backdrop-filter: blur(4px);
+  pointer-events: auto;
+  transition: background-color 0.25s ease, border-color 0.25s ease, letter-spacing 0.25s ease;
+}
+#header-title:hover::after {
+  content: var(--eva-whisper);
+  letter-spacing: 0.08em;
+  transition-delay: 0.35s;
+}
+
+/* Reading Sync Progress Bar & Micro Readout */
+#eva-sync-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 260;
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--red-0), var(--red-2));
+  box-shadow: 0 0 8px var(--color-red-3-shadow);
+}
+#eva-sync-pct {
+  position: fixed;
+  right: 30px;
+  bottom: 88px;
+  z-index: 250;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-family: var(--eva-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  color: var(--eva-text);
+  background: var(--eva-glass-strong);
+  border: 1px solid var(--red-3);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+#eva-sync-pct.visible {
+  opacity: 0.90;
+  transform: translateY(0);
+}
+@media (max-width: 959px) {
+  #eva-sync-pct {
+    display: none;
+  }
 }
 
 .post-wrap-left::before,
