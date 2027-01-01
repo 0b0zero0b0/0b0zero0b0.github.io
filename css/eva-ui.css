@@ -4,106 +4,134 @@
   --eva-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --eva-badge: "UNIT-02 // ASUKA LANGLEY";
   --eva-dot: #f26430;
+  --cursor-text: url(../images/cursor/asuka-cursor-text.png) 5 11, text;
 }
 
 /* =========================================================
-   4 Pilot Palettes: Home(Asuka) / Archives(Rei) / About(Shinji) / Friend(Kaworu)
+   4 Pilot Palettes (WCAG-readable text in light & dark mode!)
+   Home(Asuka) / Archives(Rei) / About(Shinji) / Friend(Kaworu)
    ========================================================= */
 
 /* UNIT-02 · 明日香 (首页 / 博文默认) */
 html[data-eva-pilot="asuka"] {
   --eva-badge: "UNIT-02 // ASUKA LANGLEY";
   --eva-dot: #f26430;
-  --red-0: #c81d18;
-  --red-1: #e63926;
-  --red-2: #f26430;
-  --red-3: #f59a74;
+  --eva-text: #b8251a;
+  --red-0: #b8251a;
+  --red-1: #c92a1d;
+  --red-2: #e65224;
+  --red-3: #f28c63;
   --red-4: #f8cbb6;
   --red-5: #fcece5;
   --red-5-5: #fff3ee;
   --red-6: #fff8f5;
-  --color-red-6-shadow: rgba(230, 57, 38, 0.52);
-  --color-red-3-shadow: rgba(242, 100, 48, 0.32);
-  --color-link: #e63926;
+  --color-red-6-shadow: rgba(201, 42, 29, 0.48);
+  --color-red-3-shadow: rgba(230, 82, 36, 0.30);
+  --color-link: #b8251a;
 }
 html[data-eva-pilot="asuka"][data-theme="dark"] {
+  --eva-text: #ff9478;
+  --red-1: #ff7a59;
+  --red-2: #ff9c7a;
   --red-4: rgba(242, 100, 48, 0.45);
   --red-5: rgba(230, 57, 38, 0.16);
   --red-5-5: rgba(230, 57, 38, 0.08);
   --red-6: rgba(242, 100, 48, 0.22);
-  --color-link: #f27550;
+  --color-link: #ff9478;
 }
 
 /* UNIT-00 · 绫波丽 (档案 /archives/) */
 html[data-eva-pilot="rei"] {
   --eva-badge: "UNIT-00 // REI AYANAMI";
   --eva-dot: #7ec8f2;
-  --red-0: #1b6ca8;
-  --red-1: #2b8cd4;
-  --red-2: #5fb4eb;
-  --red-3: #9ad1f5;
+  --eva-text: #145b8f;
+  --red-0: #145b8f;
+  --red-1: #1a6da8;
+  --red-2: #2482bf;
+  --red-3: #7ec1eb;
   --red-4: #c6e5f9;
   --red-5: #e6f4fc;
   --red-5-5: #f0f8fe;
   --red-6: #f7fbff;
-  --color-red-6-shadow: rgba(43, 140, 212, 0.42);
+  --color-red-6-shadow: rgba(26, 109, 168, 0.40);
   --color-red-3-shadow: rgba(95, 180, 235, 0.30);
-  --color-link: #2480c4;
+  --color-link: #145b8f;
 }
 html[data-eva-pilot="rei"][data-theme="dark"] {
+  --eva-text: #82cbf7;
+  --red-1: #6cbef2;
+  --red-2: #8fd0f8;
   --red-4: rgba(95, 180, 235, 0.42);
   --red-5: rgba(43, 140, 212, 0.18);
   --red-5-5: rgba(43, 140, 212, 0.09);
   --red-6: rgba(95, 180, 235, 0.22);
-  --color-link: #6ec0f5;
+  --color-link: #82cbf7;
 }
 
 /* UNIT-01 · 碇真嗣 (关于 /about/) */
 html[data-eva-pilot="shinji"] {
   --eva-badge: "UNIT-01 // SHINJI IKARI";
   --eva-dot: #3bbf78;
+  --eva-text: #4c2a85;
   --red-0: #4c2a85;
-  --red-1: #6b3fa0;
-  --red-2: #3bbf78;
-  --red-3: #a890d3;
+  --red-1: #5a328c;
+  --red-2: #1f7a4a;
+  --red-3: #9e84cc;
   --red-4: #d4c6eb;
   --red-5: #efe9f8;
   --red-5-5: #f6f3fc;
   --red-6: #faf8fe;
-  --color-red-6-shadow: rgba(107, 63, 160, 0.42);
+  --color-red-6-shadow: rgba(90, 50, 140, 0.40);
   --color-red-3-shadow: rgba(59, 191, 120, 0.30);
-  --color-link: #623796;
+  --color-link: #4c2a85;
 }
 html[data-eva-pilot="shinji"][data-theme="dark"] {
+  --eva-text: #c9a8f5;
+  --red-1: #b891eb;
+  --red-2: #5ed894;
   --red-4: rgba(143, 102, 204, 0.48);
   --red-5: rgba(107, 63, 160, 0.22);
   --red-5-5: rgba(59, 191, 120, 0.09);
   --red-6: rgba(107, 63, 160, 0.24);
-  --color-link: #b08de3;
+  --color-link: #c9a8f5;
 }
 
 /* UNIT-13 · 渚薰 (友链 /friend/) */
 html[data-eva-pilot="kaworu"] {
   --eva-badge: "UNIT-13 // KAWORU NAGISA";
   --eva-dot: #c94a6a;
-  --red-0: #364575;
-  --red-1: #4f63a8;
-  --red-2: #909fc9;
-  --red-3: #b7c2df;
+  --eva-text: #344475;
+  --red-0: #344475;
+  --red-1: #3b4f8c;
+  --red-2: #6273a8;
+  --red-3: #aeb9d9;
   --red-4: #d6dce9;
   --red-5: #eceff6;
   --red-5-5: #f3f5fa;
   --red-6: #f8f9fc;
-  --color-red-6-shadow: rgba(79, 99, 168, 0.42);
+  --color-red-6-shadow: rgba(59, 79, 140, 0.40);
   --color-red-3-shadow: rgba(201, 74, 106, 0.28);
-  --color-link: #465a9e;
+  --color-link: #344475;
 }
 html[data-eva-pilot="kaworu"][data-theme="dark"] {
+  --eva-text: #b2c1f2;
+  --red-1: #9aace8;
+  --red-2: #b9c7f2;
   --red-4: rgba(144, 159, 201, 0.44);
   --red-5: rgba(79, 99, 168, 0.20);
   --red-5-5: rgba(201, 74, 106, 0.09);
   --red-6: rgba(144, 159, 201, 0.22);
-  --color-link: #99abe0;
+  --color-link: #b2c1f2;
+}
+
+/* High-contrast readable text tokens across cards/meta/sidebar */
+.article-date-link,
+.article-category-link,
+.article-tag-list-link,
+.archive-article-date-link,
+.sidebar-author .sidebar-author-name,
+.sidebar-menu-link {
+  color: var(--eva-text) !important;
 }
 
 /* =========================================================
@@ -123,16 +151,17 @@ html[data-eva-pilot="kaworu"][data-theme="dark"] {
   color: #fff;
   background:
     radial-gradient(circle at 11px 50%, var(--eva-dot) 0 3px, transparent 3.5px),
-    rgba(16, 18, 24, 0.56);
+    rgba(16, 18, 24, 0.58);
   border: 1px solid var(--red-2);
   border-radius: 4px;
   backdrop-filter: blur(4px);
 }
 
-/* Soft subtle transition when navigating between pilot pages via PJAX */
-.post-wrap::before,
+/* Smooth transition when switching between pilot pages via PJAX */
+.post-wrap-left::before,
+.post-wrap-right::before,
 .article-inner::before,
-.sidebar-wrapper .widget-wrap::before,
+.sidebar-widget .widget-wrap::before,
 .footer-line,
 .sidebar-top,
 #header-nav .main-nav-icon,
@@ -188,17 +217,19 @@ html[data-eva-pilot="kaworu"][data-theme="dark"] {
   opacity: 0.78 !important;
 }
 
-/* Subtle top accent hairline on cards & widgets (follows current pilot palette!) */
-.post-wrap,
+/* Subtle top accent hairline on actual theme card/widget classes */
+.post-wrap-left,
+.post-wrap-right,
 .article-inner,
-.sidebar-wrapper .widget-wrap,
+.sidebar-widget .widget-wrap,
 .sidebar-author {
   position: relative;
   border-radius: 6px !important;
 }
-.post-wrap::before,
+.post-wrap-left::before,
+.post-wrap-right::before,
 .article-inner::before,
-.sidebar-wrapper .widget-wrap::before {
+.sidebar-widget .widget-wrap::before {
   content: "";
   position: absolute;
   top: 0;
