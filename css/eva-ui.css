@@ -327,7 +327,7 @@ button:focus-visible {
 }
 
 /* =========================================================
-   APlayer Frosted Glass & High-Contrast Lyrics/List
+   APlayer Frosted Glass, Cover Glow & Bilingual Lyrics Stage
    ========================================================= */
 
 #aplayer:not(.aplayer-fixed) {
@@ -335,10 +335,181 @@ button:focus-visible {
   border: 1px solid var(--eva-glass-border);
   border-radius: 8px !important;
   box-shadow: var(--eva-glass-shadow) !important;
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(12px) saturate(1.18);
+  backdrop-filter: blur(12px) saturate(1.18);
+  overflow: hidden;
+  position: relative;
 }
-/* Do NOT set backdrop-filter on fixed root (avoids creating a containing block!) */
+#aplayer:not(.aplayer-fixed)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--red-0), var(--red-2), transparent 88%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Desktop card geometry & glowing album cover */
+#aplayer:not(.aplayer-fixed) .aplayer-body {
+  display: flex;
+  align-items: center;
+  padding: 10px 10px 8px;
+  gap: 10px;
+}
+#aplayer:not(.aplayer-fixed) .aplayer-pic {
+  width: 76px !important;
+  height: 76px !important;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  transition: transform 0.25s ease, box-shadow 0.3s ease;
+}
+#aplayer:not(.aplayer-fixed).eva-playing .aplayer-pic {
+  box-shadow: 0 0 0 2px var(--red-1), 0 0 18px var(--color-red-6-shadow);
+  animation: eva-cover-pulse 2.6s ease-in-out infinite;
+}
+@keyframes eva-cover-pulse {
+  0%, 100% { box-shadow: 0 0 0 2px var(--red-1), 0 0 12px var(--color-red-3-shadow); }
+  50%      { box-shadow: 0 0 0 2px var(--red-2), 0 0 22px var(--color-red-6-shadow); }
+}
+#aplayer:not(.aplayer-fixed) .aplayer-info {
+  margin-left: 0 !important;
+  padding: 0 !important;
+  height: auto !important;
+  min-width: 0;
+  flex: 1;
+  border-bottom: none !important;
+}
+#aplayer:not(.aplayer-fixed) .aplayer-music {
+  margin: 0 0 4px !important;
+  padding: 0 !important;
+  height: auto !important;
+  line-height: 1.3;
+}
+#aplayer:not(.aplayer-fixed) .aplayer-title {
+  font-size: 14px !important;
+  font-weight: 700;
+}
+#aplayer:not(.aplayer-fixed) .aplayer-author {
+  font-size: 12px !important;
+}
+
+/* Hide APlayer's cramped 16px-drift native lrc when custom bilingual stage is mounted */
+#aplayer.eva-has-stage .aplayer-lrc,
+#aplayer.aplayer-fixed .aplayer-lrc {
+  display: none !important;
+}
+
+/* Custom spacious bilingual lyrics stage inside desktop sidebar card */
+.eva-lrc-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 70px;
+  padding: 6px 4px;
+  margin: 2px 0 6px;
+  text-align: center;
+  border-radius: 6px;
+  background: var(--red-5-5);
+  border: 1px solid rgba(128, 128, 128, 0.14);
+}
+.eva-lrc-line {
+  transition: opacity 0.28s ease, color 0.28s ease;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.eva-lrc-prev,
+.eva-lrc-next {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--eva-muted);
+  opacity: 0.52;
+  white-space: nowrap;
+}
+.eva-lrc-curr .eva-lrc-orig {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--eva-text);
+  word-break: break-word;
+}
+.eva-lrc-curr .eva-lrc-zh {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--eva-ink);
+  opacity: 0.88;
+  word-break: break-word;
+}
+.eva-lrc-curr .eva-lrc-zh:empty {
+  display: none;
+}
+
+/* Slim, sharp progress bar */
+#aplayer .aplayer-bar-wrap .aplayer-bar {
+  height: 4px !important;
+  border-radius: 2px;
+  background: rgba(128, 128, 128, 0.24) !important;
+}
+#aplayer .aplayer-bar-wrap .aplayer-bar .aplayer-played {
+  height: 4px !important;
+  border-radius: 2px;
+}
+#aplayer .aplayer-bar-wrap .aplayer-bar .aplayer-loaded {
+  height: 4px !important;
+  border-radius: 2px;
+  background: rgba(128, 128, 128, 0.34) !important;
+}
+#aplayer .aplayer-bar-wrap .aplayer-bar .aplayer-played .aplayer-thumb {
+  width: 10px !important;
+  height: 10px !important;
+  margin-top: -3px !important;
+  border: 2px solid #fff !important;
+  box-shadow: 0 0 6px var(--color-red-6-shadow) !important;
+}
+
+/* Crisp playlist with pilot active accent bar & thin scrollbar */
+#aplayer .aplayer-list {
+  border-top: 1px solid rgba(128, 128, 128, 0.16) !important;
+}
+#aplayer:not(.aplayer-fixed) .aplayer-list ol {
+  max-height: 162px !important;
+}
+#aplayer .aplayer-list ol {
+  scrollbar-width: thin;
+  scrollbar-color: var(--red-3) transparent;
+}
+#aplayer .aplayer-list ol::-webkit-scrollbar {
+  width: 4px;
+}
+#aplayer .aplayer-list ol::-webkit-scrollbar-thumb {
+  background: var(--red-3);
+  border-radius: 2px;
+}
+#aplayer .aplayer-list ol li {
+  height: 32px !important;
+  line-height: 32px !important;
+  padding: 0 12px !important;
+  font-size: 12.5px !important;
+  border-top: 1px solid rgba(128, 128, 128, 0.10) !important;
+}
+#aplayer .aplayer-list ol li.aplayer-list-light {
+  background: var(--red-5-5) !important;
+}
+#aplayer .aplayer-list ol li.aplayer-list-light .aplayer-list-title {
+  color: var(--eva-text) !important;
+  font-weight: 700;
+}
+#aplayer .aplayer-list ol li .aplayer-list-cur {
+  width: 3px !important;
+  border-radius: 2px;
+}
+
+/* Fixed mobile bar: NO backdrop-filter on root (prevents containing-block bug) */
 #aplayer.aplayer-fixed {
   background: transparent !important;
   border: 0 !important;
@@ -349,20 +520,109 @@ button:focus-visible {
 #aplayer.aplayer-fixed .aplayer-body,
 #aplayer.aplayer-fixed .aplayer-list {
   background: var(--eva-glass-strong) !important;
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-color: var(--eva-glass-border) !important;
 }
 #aplayer .aplayer-title,
-#aplayer .aplayer-list-title,
-#aplayer .aplayer-lrc p.aplayer-lrc-current {
+#aplayer .aplayer-list-title {
   color: var(--eva-ink) !important;
 }
 #aplayer .aplayer-author,
 #aplayer .aplayer-time,
 #aplayer .aplayer-list-index,
-#aplayer .aplayer-list-author,
-#aplayer .aplayer-lrc p {
+#aplayer .aplayer-list-author {
   color: var(--eva-muted) !important;
+}
+
+/* Floating bottom bilingual subtitle capsule (#eva-lrc-bar) */
+#eva-lrc-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 950;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(92vw, 640px);
+  padding: 8px 10px 8px 18px;
+  border-radius: 8px;
+  background: var(--eva-glass-strong);
+  border: 1px solid var(--eva-glass-border);
+  border-left: 3px solid var(--red-1);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.24);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  transform: translate(-50%, 24px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+#eva-lrc-bar.eva-lrc-active {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+#eva-lrc-bar.eva-lrc-active.eva-lrc-muted .eva-lrc-bar-text {
+  display: none;
+}
+#eva-lrc-bar.eva-lrc-active.eva-lrc-muted {
+  padding: 4px;
+  border-left-width: 1px;
+  opacity: 0.72;
+}
+#eva-lrc-bar .eva-lrc-bar-text {
+  text-align: center;
+  min-width: 0;
+}
+#eva-lrc-bar .eva-lrc-orig {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--eva-text);
+  word-break: break-word;
+}
+#eva-lrc-bar .eva-lrc-zh {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--eva-ink);
+  opacity: 0.90;
+  word-break: break-word;
+}
+#eva-lrc-bar .eva-lrc-zh:empty {
+  display: none;
+}
+#eva-lrc-bar .eva-lrc-toggle {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  border: 1px solid var(--red-3);
+  background: var(--red-5-5);
+  color: var(--eva-text);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: var(--cursor-pointer);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+#eva-lrc-bar .eva-lrc-toggle:hover {
+  background: var(--red-1);
+  border-color: var(--red-1);
+  color: #fff;
+}
+@media (max-width: 959px) {
+  #eva-lrc-bar {
+    bottom: 76px;
+    max-width: 94vw;
+    padding: 6px 8px 6px 14px;
+  }
+  #eva-lrc-bar .eva-lrc-orig {
+    font-size: 12.5px;
+  }
+  #eva-lrc-bar .eva-lrc-zh {
+    font-size: 11px;
+  }
 }
 
 /* =========================================================
