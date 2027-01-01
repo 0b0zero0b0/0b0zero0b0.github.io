@@ -8,11 +8,11 @@
   --eva-ink: #1f2329;
   --eva-muted: #3b4554;
   --eva-on-accent: #fff;
-  --eva-glass-bg: rgba(255, 255, 255, 0.86);
-  --eva-glass-strong: rgba(255, 255, 255, 0.93);
-  --eva-glass-nav: rgba(255, 255, 255, 0.88);
-  --eva-glass-border: rgba(255, 255, 255, 0.62);
-  --eva-glass-shadow: 0 8px 30px rgba(15, 20, 32, 0.12);
+  --eva-glass-bg: rgba(255, 255, 255, 0.88);
+  --eva-glass-strong: rgba(255, 255, 255, 0.94);
+  --eva-glass-nav: rgba(255, 255, 255, 0.92);
+  --eva-glass-border: rgba(255, 255, 255, 0.72);
+  --eva-glass-shadow: 0 4px 18px rgba(15, 20, 32, 0.10);
   --color-default: var(--eva-ink);
   --grey-7: var(--eva-ink);
   --grey-9: var(--eva-muted);
@@ -26,9 +26,9 @@ html:root[data-theme="dark"] {
   --eva-on-accent: #10141c;
   --eva-glass-bg: rgba(16, 20, 28, 0.86);
   --eva-glass-strong: rgba(16, 20, 28, 0.94);
-  --eva-glass-nav: rgba(14, 18, 26, 0.90);
-  --eva-glass-border: rgba(255, 255, 255, 0.12);
-  --eva-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.36);
+  --eva-glass-nav: rgba(14, 18, 26, 0.92);
+  --eva-glass-border: rgba(255, 255, 255, 0.13);
+  --eva-glass-shadow: 0 4px 20px rgba(0, 0, 0, 0.30);
   --color-default: var(--eva-ink);
   --grey-7: var(--eva-ink);
   --grey-9: var(--eva-muted);
@@ -190,6 +190,8 @@ html[data-eva-pilot="kaworu"][data-theme="dark"] {
   background-position: center center;
   background-repeat: no-repeat;
   overflow: hidden;
+  transform: translateZ(0);
+  contain: strict;
 }
 #eva-bg::after {
   content: "";
@@ -224,18 +226,17 @@ body,
   z-index: 2;
 }
 
-/* Frosted glass navbar */
+/* Crisp translucent navbar (zero per-frame backdrop blur lag) */
 #header-nav {
   background: var(--eva-glass-nav) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(1.18);
-  backdrop-filter: blur(12px) saturate(1.18);
   border-bottom: 1px solid var(--eva-glass-border);
+  transform: translateZ(0);
 }
 #header-nav:hover {
   background: var(--eva-glass-strong) !important;
 }
 
-/* One card = one glass layer (NO nested glass on .sidebar-author or #aplayer.aplayer-fixed!) */
+/* Crisp translucent cards (NO expensive multi-element backdrop-filter blur on scroll!) */
 .post-wrap-left,
 .post-wrap-right,
 .article-inner,
@@ -245,10 +246,9 @@ body,
 #footer {
   box-sizing: border-box;
   background: var(--eva-glass-bg) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(1.16);
-  backdrop-filter: blur(14px) saturate(1.16);
   border: 1px solid var(--eva-glass-border);
   box-shadow: var(--eva-glass-shadow) !important;
+  contain: layout style;
 }
 .sidebar-wrap {
   border-radius: 8px;
@@ -258,13 +258,9 @@ body,
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
 }
 #mobile-nav {
   background: var(--eva-glass-strong) !important;
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
 }
 #footer {
   border-left: none;
@@ -339,10 +335,9 @@ button:focus-visible {
   border: 1px solid var(--eva-glass-border);
   border-radius: 8px !important;
   box-shadow: var(--eva-glass-shadow) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(1.18);
-  backdrop-filter: blur(12px) saturate(1.18);
   overflow: hidden;
   position: relative;
+  contain: layout style;
 }
 #aplayer:not(.aplayer-fixed)::before {
   content: "";
@@ -373,12 +368,7 @@ button:focus-visible {
   transition: transform 0.25s ease, box-shadow 0.3s ease;
 }
 #aplayer:not(.aplayer-fixed).eva-playing .aplayer-pic {
-  box-shadow: 0 0 0 2px var(--red-1), 0 0 18px var(--color-red-6-shadow);
-  animation: eva-cover-pulse 2.6s ease-in-out infinite;
-}
-@keyframes eva-cover-pulse {
-  0%, 100% { box-shadow: 0 0 0 2px var(--red-1), 0 0 12px var(--color-red-3-shadow); }
-  50%      { box-shadow: 0 0 0 2px var(--red-2), 0 0 22px var(--color-red-6-shadow); }
+  box-shadow: 0 0 0 2px var(--red-1), 0 0 14px var(--color-red-3-shadow);
 }
 #aplayer:not(.aplayer-fixed) .aplayer-info {
   margin-left: 0 !important;
@@ -524,8 +514,6 @@ button:focus-visible {
 #aplayer.aplayer-fixed .aplayer-body,
 #aplayer.aplayer-fixed .aplayer-list {
   background: var(--eva-glass-strong) !important;
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
   border-color: var(--eva-glass-border) !important;
 }
 #aplayer .aplayer-title,
@@ -554,17 +542,15 @@ button:focus-visible {
   background: var(--eva-glass-strong);
   border: 1px solid var(--eva-glass-border);
   border-left: 3px solid var(--red-1);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.24);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  backdrop-filter: blur(14px) saturate(1.2);
-  transform: translate(-50%, 24px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  transform: translate3d(-50%, 24px, 0);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.22s ease, transform 0.22s ease;
 }
 #eva-lrc-bar.eva-lrc-active {
   opacity: 1;
-  transform: translate(-50%, 0);
+  transform: translate3d(-50%, 0, 0);
   pointer-events: auto;
 }
 #eva-lrc-bar.eva-lrc-active.eva-lrc-muted .eva-lrc-bar-text {
@@ -799,8 +785,6 @@ button:focus-visible {
   border-top: 5px solid var(--red-1);
   border-radius: 8px;
   box-shadow: var(--eva-glass-shadow);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
 }
 .eva-error-mark {
   position: absolute;
@@ -874,7 +858,6 @@ button:focus-visible {
     rgba(16, 18, 24, 0.64);
   border: 1px solid var(--red-2);
   border-radius: 4px;
-  backdrop-filter: blur(4px);
   pointer-events: auto;
   transition: background-color 0.25s ease, border-color 0.25s ease, letter-spacing 0.25s ease;
 }
@@ -896,7 +879,7 @@ button:focus-visible {
   transform: scaleX(0);
   pointer-events: none;
   background: linear-gradient(90deg, var(--red-0), var(--red-2));
-  box-shadow: 0 0 8px var(--color-red-3-shadow);
+  will-change: transform;
 }
 #eva-sync-pct {
   position: fixed;
@@ -935,7 +918,7 @@ button:focus-visible {
 .sidebar-top,
 #header-nav .main-nav-icon,
 .article-entry blockquote {
-  transition: all 0.25s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 #header-nav .main-nav-icon,
@@ -1027,23 +1010,22 @@ button:focus-visible {
   border-radius: 10px !important;
   border: 1px solid var(--red-3);
   background: var(--eva-glass-strong) !important;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
 }
 .sidebar-top:hover {
   border-color: var(--red-1);
-  box-shadow: 0 0 14px var(--color-red-6-shadow) !important;
+  box-shadow: 0 4px 14px var(--color-red-3-shadow) !important;
   transform: translateY(-2px);
 }
 .sidebar-top .sidebar-top-taichi {
   border-radius: 0 !important;
   transform: scale(0.76);
 }
-.sidebar-top .sidebar-top-taichi.rotate {
-  animation: rotate-all 10s linear infinite !important;
-}
+.sidebar-top .sidebar-top-taichi.rotate,
 #footer-info .footer-info-sep.rotate {
-  animation: rotate-all 10s linear infinite !important;
+  animation: none !important;
+}
+.sidebar-top:hover .sidebar-top-taichi.rotate {
+  animation: rotate-all 8s linear infinite !important;
 }
 
 .reimu-bg {
