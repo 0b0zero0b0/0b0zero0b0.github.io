@@ -1,29 +1,146 @@
-/* EVA-02 / Asuka subtle UI layer for Keler-Blog (loaded via injector.head_end) */
+/* EVA 4-Pilot Theme & Subtle UI Layer for Keler-Blog (loaded via injector.head_end) */
 
 :root {
-  --eva-vermilion: #e63926;
-  --eva-amber: #f26430;
-  --eva-gold: #f59e0b;
   --eva-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --eva-badge: "UNIT-02 // ASUKA LANGLEY";
+  --eva-dot: #f26430;
 }
 
-/* Preloader: crisp EVA-02 reticle & letter-spaced sync label */
-#loader .loading-taichi img {
-  width: 112px;
-  height: 112px;
-  opacity: 0.85;
-  filter: invert(27%) sepia(84%) saturate(2900%) hue-rotate(351deg) brightness(96%) contrast(92%);
+/* =========================================================
+   4 Pilot Palettes: Home(Asuka) / Archives(Rei) / About(Shinji) / Friend(Kaworu)
+   ========================================================= */
+
+/* UNIT-02 · 明日香 (首页 / 博文默认) */
+html[data-eva-pilot="asuka"] {
+  --eva-badge: "UNIT-02 // ASUKA LANGLEY";
+  --eva-dot: #f26430;
+  --red-0: #c81d18;
+  --red-1: #e63926;
+  --red-2: #f26430;
+  --red-3: #f59a74;
+  --red-4: #f8cbb6;
+  --red-5: #fcece5;
+  --red-5-5: #fff3ee;
+  --red-6: #fff8f5;
+  --color-red-6-shadow: rgba(230, 57, 38, 0.52);
+  --color-red-3-shadow: rgba(242, 100, 48, 0.32);
+  --color-link: #e63926;
 }
-[data-theme="dark"] #loader .loading-bg {
-  background-color: rgba(18, 20, 26, 0.92);
+html[data-eva-pilot="asuka"][data-theme="dark"] {
+  --red-4: rgba(242, 100, 48, 0.45);
+  --red-5: rgba(230, 57, 38, 0.16);
+  --red-5-5: rgba(230, 57, 38, 0.08);
+  --red-6: rgba(242, 100, 48, 0.22);
+  --color-link: #f27550;
 }
-#loader .spinner-box .loading-word {
-  letter-spacing: 0.16em;
-  font-family: var(--eva-mono), sans-serif;
+
+/* UNIT-00 · 绫波丽 (档案 /archives/) */
+html[data-eva-pilot="rei"] {
+  --eva-badge: "UNIT-00 // REI AYANAMI";
+  --eva-dot: #7ec8f2;
+  --red-0: #1b6ca8;
+  --red-1: #2b8cd4;
+  --red-2: #5fb4eb;
+  --red-3: #9ad1f5;
+  --red-4: #c6e5f9;
+  --red-5: #e6f4fc;
+  --red-5-5: #f0f8fe;
+  --red-6: #f7fbff;
+  --color-red-6-shadow: rgba(43, 140, 212, 0.42);
+  --color-red-3-shadow: rgba(95, 180, 235, 0.30);
+  --color-link: #2480c4;
+}
+html[data-eva-pilot="rei"][data-theme="dark"] {
+  --red-4: rgba(95, 180, 235, 0.42);
+  --red-5: rgba(43, 140, 212, 0.18);
+  --red-5-5: rgba(43, 140, 212, 0.09);
+  --red-6: rgba(95, 180, 235, 0.22);
+  --color-link: #6ec0f5;
+}
+
+/* UNIT-01 · 碇真嗣 (关于 /about/) */
+html[data-eva-pilot="shinji"] {
+  --eva-badge: "UNIT-01 // SHINJI IKARI";
+  --eva-dot: #3bbf78;
+  --red-0: #4c2a85;
+  --red-1: #6b3fa0;
+  --red-2: #3bbf78;
+  --red-3: #a890d3;
+  --red-4: #d4c6eb;
+  --red-5: #efe9f8;
+  --red-5-5: #f6f3fc;
+  --red-6: #faf8fe;
+  --color-red-6-shadow: rgba(107, 63, 160, 0.42);
+  --color-red-3-shadow: rgba(59, 191, 120, 0.30);
+  --color-link: #623796;
+}
+html[data-eva-pilot="shinji"][data-theme="dark"] {
+  --red-4: rgba(143, 102, 204, 0.48);
+  --red-5: rgba(107, 63, 160, 0.22);
+  --red-5-5: rgba(59, 191, 120, 0.09);
+  --red-6: rgba(107, 63, 160, 0.24);
+  --color-link: #b08de3;
+}
+
+/* UNIT-13 · 渚薰 (友链 /friend/) */
+html[data-eva-pilot="kaworu"] {
+  --eva-badge: "UNIT-13 // KAWORU NAGISA";
+  --eva-dot: #c94a6a;
+  --red-0: #364575;
+  --red-1: #4f63a8;
+  --red-2: #909fc9;
+  --red-3: #b7c2df;
+  --red-4: #d6dce9;
+  --red-5: #eceff6;
+  --red-5-5: #f3f5fa;
+  --red-6: #f8f9fc;
+  --color-red-6-shadow: rgba(79, 99, 168, 0.42);
+  --color-red-3-shadow: rgba(201, 74, 106, 0.28);
+  --color-link: #465a9e;
+}
+html[data-eva-pilot="kaworu"][data-theme="dark"] {
+  --red-4: rgba(144, 159, 201, 0.44);
+  --red-5: rgba(79, 99, 168, 0.20);
+  --red-5-5: rgba(201, 74, 106, 0.09);
+  --red-6: rgba(144, 159, 201, 0.22);
+  --color-link: #99abe0;
+}
+
+/* =========================================================
+   Subtle HUD / UI Details
+   ========================================================= */
+
+/* Pilot badge right below hero title */
+#header-title::after {
+  content: var(--eva-badge);
+  display: inline-block;
+  margin-top: 12px;
+  padding: 3px 10px 3px 22px;
+  font-family: var(--eva-mono);
+  font-size: 11px;
   font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #fff;
+  background:
+    radial-gradient(circle at 11px 50%, var(--eva-dot) 0 3px, transparent 3.5px),
+    rgba(16, 18, 24, 0.56);
+  border: 1px solid var(--red-2);
+  border-radius: 4px;
+  backdrop-filter: blur(4px);
 }
 
-/* Top nav EVA pilot icons: polished rounded frames instead of bare squares */
+/* Soft subtle transition when navigating between pilot pages via PJAX */
+.post-wrap::before,
+.article-inner::before,
+.sidebar-wrapper .widget-wrap::before,
+.footer-line,
+.sidebar-top,
+#header-nav .main-nav-icon,
+.article-entry blockquote {
+  transition: all 0.25s ease;
+}
+
+/* Top nav EVA pilot icons: polished rounded frames */
 #header-nav .main-nav-icon,
 #header-nav .main-nav-link-wrap img,
 .main-nav-icon.icon img {
@@ -33,18 +150,17 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   overflow: hidden;
 }
 #header-nav .main-nav-link-wrap:hover .main-nav-icon {
-  border-color: var(--eva-amber);
-  box-shadow: 0 0 10px rgba(242, 100, 48, 0.45);
+  border-color: var(--red-2);
+  box-shadow: 0 0 10px var(--color-red-3-shadow);
   transform: translateY(-1px);
 }
 
-/* Subtle header title & subtitle polish */
+/* Header title & subtitle clarity */
 #header-title h1 {
   letter-spacing: 0.06em;
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
@@ -53,10 +169,10 @@
   letter-spacing: 0.1em;
 }
 
-/* Replace wavy Touhou footer divider with sleek NERV diagonal hazard hairline */
+/* Sleek NERV diagonal hazard hairline footer divider */
 .footer-line {
   height: 4px !important;
-  opacity: 0.45 !important;
+  opacity: 0.48 !important;
   filter: none !important;
   background: repeating-linear-gradient(
     -45deg,
@@ -69,10 +185,10 @@
   animation: none !important;
 }
 #footer:hover .footer-line {
-  opacity: 0.72 !important;
+  opacity: 0.78 !important;
 }
 
-/* Subtle EVA-02 vermilion-to-orange top accent hairline on cards & widgets */
+/* Subtle top accent hairline on cards & widgets (follows current pilot palette!) */
 .post-wrap,
 .article-inner,
 .sidebar-wrapper .widget-wrap,
@@ -93,10 +209,16 @@
   border-top-left-radius: 6px;
   border-top-right-radius: 6px;
   pointer-events: none;
-  opacity: 0.85;
+  opacity: 0.88;
 }
 
-/* Sharper industrial chamfer tone on tags, categories, and blockquotes */
+/* Pilot-accented avatar ring */
+.sidebar-author img {
+  border: 2px solid var(--red-1);
+  box-shadow: 0 0 12px var(--color-red-3-shadow);
+}
+
+/* Crisp industrial chamfer feel on tags, categories, blockquotes */
 .article-category-link,
 .article-tag-list-link,
 .tagcloud-wrap a {
@@ -106,19 +228,15 @@
   border-left: 3px solid var(--red-1) !important;
   background: var(--red-5-5);
 }
-[data-theme="dark"] .article-entry blockquote {
-  background: rgba(230, 57, 38, 0.08);
-}
 
-/* Back-to-top button: octagonal EVA-02 badge vibe */
+/* Back-to-top octagonal-style EVA badge */
 .sidebar-top {
   border-radius: 10px !important;
-  border: 1px solid rgba(230, 57, 38, 0.35);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid var(--red-3);
 }
 .sidebar-top:hover {
   border-color: var(--red-1);
-  box-shadow: 0 0 14px rgba(230, 57, 38, 0.42) !important;
+  box-shadow: 0 0 14px var(--color-red-6-shadow) !important;
   transform: translateY(-2px);
 }
 .sidebar-top .sidebar-top-taichi {
@@ -128,8 +246,6 @@
 .sidebar-top .sidebar-top-taichi.rotate {
   animation: rotate-all 10s linear infinite !important;
 }
-
-/* Slower, calmer reticle spin in footer */
 #footer-info .footer-info-sep.rotate {
   animation: rotate-all 10s linear infinite !important;
 }
