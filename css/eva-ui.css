@@ -1,32 +1,47 @@
-/* EVA 4-Pilot Glassmorphism, Full-Bleed Backdrop & Cut-in Transition Layer */
+/* EVA 4-Pilot Glassmorphism, Full-Bleed Backdrop & Cut-in Transition Layer (v2) */
 
 :root {
   --eva-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --eva-badge: "UNIT-02 // ASUKA LANGLEY";
   --eva-dot: #f26430;
   --eva-bg-url: url(/images/banners/banner-asuka.webp);
-  --eva-glass-bg: rgba(255, 255, 255, 0.72);
-  --eva-glass-strong: rgba(255, 255, 255, 0.80);
-  --eva-glass-nav: rgba(255, 255, 255, 0.62);
-  --eva-glass-border: rgba(255, 255, 255, 0.56);
-  --eva-glass-shadow: 0 8px 32px rgba(15, 20, 32, 0.12);
+  --eva-ink: #1f2329;
+  --eva-muted: #3b4554;
+  --eva-on-accent: #fff;
+  --eva-glass-bg: rgba(255, 255, 255, 0.86);
+  --eva-glass-strong: rgba(255, 255, 255, 0.93);
+  --eva-glass-nav: rgba(255, 255, 255, 0.88);
+  --eva-glass-border: rgba(255, 255, 255, 0.62);
+  --eva-glass-shadow: 0 8px 30px rgba(15, 20, 32, 0.12);
+  --color-default: var(--eva-ink);
+  --grey-7: var(--eva-ink);
+  --grey-9: var(--eva-muted);
+  --color-archive-year: var(--eva-ink);
   --cursor-text: url(../images/cursor/asuka-cursor-text.png) 5 11, text;
 }
 
-[data-theme="dark"] {
-  --eva-glass-bg: rgba(16, 20, 28, 0.68);
-  --eva-glass-strong: rgba(18, 22, 32, 0.78);
-  --eva-glass-nav: rgba(14, 18, 26, 0.64);
+html:root[data-theme="dark"] {
+  --eva-ink: #e6e9ef;
+  --eva-muted: #c5ceda;
+  --eva-on-accent: #10141c;
+  --eva-glass-bg: rgba(16, 20, 28, 0.86);
+  --eva-glass-strong: rgba(16, 20, 28, 0.94);
+  --eva-glass-nav: rgba(14, 18, 26, 0.90);
   --eva-glass-border: rgba(255, 255, 255, 0.12);
   --eva-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.36);
+  --color-default: var(--eva-ink);
+  --grey-7: var(--eva-ink);
+  --grey-9: var(--eva-muted);
+  --color-archive-year: var(--eva-ink);
 }
 
 /* =========================================================
-   4 Pilot Palettes (WCAG-readable text in light & dark mode!)
+   4 Pilot Palettes (scoped to html & #eva-cutin independently!)
    ========================================================= */
 
 /* UNIT-02 · 明日香 (首页 / 博文默认) */
-html[data-eva-pilot="asuka"] {
+html[data-eva-pilot="asuka"],
+#eva-cutin[data-eva-pilot="asuka"] {
   --eva-badge: "UNIT-02 // ASUKA LANGLEY";
   --eva-dot: #f26430;
   --eva-text: #a81f16;
@@ -35,9 +50,9 @@ html[data-eva-pilot="asuka"] {
   --red-2: #e65224;
   --red-3: #f28c63;
   --red-4: #f8cbb6;
-  --red-5: rgba(252, 236, 229, 0.78);
-  --red-5-5: rgba(255, 243, 238, 0.72);
-  --red-6: rgba(255, 248, 245, 0.80);
+  --red-5: rgba(252, 236, 229, 0.82);
+  --red-5-5: rgba(255, 243, 238, 0.78);
+  --red-6: rgba(255, 248, 245, 0.85);
   --color-red-6-shadow: rgba(201, 42, 29, 0.48);
   --color-red-3-shadow: rgba(230, 82, 36, 0.30);
   --color-link: #a81f16;
@@ -51,14 +66,15 @@ html[data-eva-pilot="asuka"][data-theme="dark"] {
   --red-1: #ff7a59;
   --red-2: #ff9c7a;
   --red-4: rgba(242, 100, 48, 0.45);
-  --red-5: rgba(230, 57, 38, 0.20);
-  --red-5-5: rgba(230, 57, 38, 0.12);
-  --red-6: rgba(242, 100, 48, 0.24);
+  --red-5: rgba(230, 57, 38, 0.22);
+  --red-5-5: rgba(230, 57, 38, 0.14);
+  --red-6: rgba(242, 100, 48, 0.26);
   --color-link: #ff9c82;
 }
 
 /* UNIT-00 · 绫波丽 (档案 /archives/) */
-html[data-eva-pilot="rei"] {
+html[data-eva-pilot="rei"],
+#eva-cutin[data-eva-pilot="rei"] {
   --eva-badge: "UNIT-00 // REI AYANAMI";
   --eva-dot: #7ec8f2;
   --eva-text: #104f7d;
@@ -67,9 +83,9 @@ html[data-eva-pilot="rei"] {
   --red-2: #2482bf;
   --red-3: #7ec1eb;
   --red-4: #c6e5f9;
-  --red-5: rgba(230, 244, 252, 0.80);
-  --red-5-5: rgba(240, 248, 254, 0.72);
-  --red-6: rgba(247, 251, 255, 0.82);
+  --red-5: rgba(230, 244, 252, 0.84);
+  --red-5-5: rgba(240, 248, 254, 0.78);
+  --red-6: rgba(247, 251, 255, 0.86);
   --color-red-6-shadow: rgba(26, 109, 168, 0.40);
   --color-red-3-shadow: rgba(95, 180, 235, 0.30);
   --color-link: #104f7d;
@@ -84,13 +100,14 @@ html[data-eva-pilot="rei"][data-theme="dark"] {
   --red-2: #8fd0f8;
   --red-4: rgba(95, 180, 235, 0.42);
   --red-5: rgba(43, 140, 212, 0.22);
-  --red-5-5: rgba(43, 140, 212, 0.12);
-  --red-6: rgba(95, 180, 235, 0.24);
+  --red-5-5: rgba(43, 140, 212, 0.14);
+  --red-6: rgba(95, 180, 235, 0.26);
   --color-link: #8cd0f8;
 }
 
 /* UNIT-01 · 碇真嗣 (关于 /about/) */
-html[data-eva-pilot="shinji"] {
+html[data-eva-pilot="shinji"],
+#eva-cutin[data-eva-pilot="shinji"] {
   --eva-badge: "UNIT-01 // SHINJI IKARI";
   --eva-dot: #3bbf78;
   --eva-text: #44227a;
@@ -99,9 +116,9 @@ html[data-eva-pilot="shinji"] {
   --red-2: #1f7a4a;
   --red-3: #9e84cc;
   --red-4: #d4c6eb;
-  --red-5: rgba(239, 233, 248, 0.80);
-  --red-5-5: rgba(246, 243, 252, 0.72);
-  --red-6: rgba(250, 248, 254, 0.82);
+  --red-5: rgba(239, 233, 248, 0.84);
+  --red-5-5: rgba(246, 243, 252, 0.78);
+  --red-6: rgba(250, 248, 254, 0.86);
   --color-red-6-shadow: rgba(90, 50, 140, 0.40);
   --color-red-3-shadow: rgba(59, 191, 120, 0.30);
   --color-link: #44227a;
@@ -116,13 +133,14 @@ html[data-eva-pilot="shinji"][data-theme="dark"] {
   --red-2: #5ed894;
   --red-4: rgba(143, 102, 204, 0.48);
   --red-5: rgba(107, 63, 160, 0.24);
-  --red-5-5: rgba(59, 191, 120, 0.12);
+  --red-5-5: rgba(59, 191, 120, 0.14);
   --red-6: rgba(107, 63, 160, 0.26);
   --color-link: #d1b5f7;
 }
 
 /* UNIT-13 · 渚薰 (友链 /friend/) */
-html[data-eva-pilot="kaworu"] {
+html[data-eva-pilot="kaworu"],
+#eva-cutin[data-eva-pilot="kaworu"] {
   --eva-badge: "UNIT-13 // KAWORU NAGISA";
   --eva-dot: #c94a6a;
   --eva-text: #2a3968;
@@ -131,9 +149,9 @@ html[data-eva-pilot="kaworu"] {
   --red-2: #6273a8;
   --red-3: #aeb9d9;
   --red-4: #d6dce9;
-  --red-5: rgba(236, 239, 246, 0.80);
-  --red-5-5: rgba(243, 245, 250, 0.72);
-  --red-6: rgba(248, 249, 252, 0.82);
+  --red-5: rgba(236, 239, 246, 0.84);
+  --red-5-5: rgba(243, 245, 250, 0.78);
+  --red-6: rgba(248, 249, 252, 0.86);
   --color-red-6-shadow: rgba(59, 79, 140, 0.40);
   --color-red-3-shadow: rgba(201, 74, 106, 0.28);
   --color-link: #2a3968;
@@ -148,13 +166,13 @@ html[data-eva-pilot="kaworu"][data-theme="dark"] {
   --red-2: #b9c7f2;
   --red-4: rgba(144, 159, 201, 0.44);
   --red-5: rgba(79, 99, 168, 0.24);
-  --red-5-5: rgba(201, 74, 106, 0.12);
+  --red-5-5: rgba(201, 74, 106, 0.14);
   --red-6: rgba(144, 159, 201, 0.24);
   --color-link: #bac9f5;
 }
 
 /* =========================================================
-   Full-Viewport Fixed Wallpaper + Frosted Glass Layers
+   Full-Viewport Fixed Wallpaper + Single-Layer Glass Cards
    ========================================================= */
 
 #eva-bg {
@@ -167,18 +185,17 @@ html[data-eva-pilot="kaworu"][data-theme="dark"] {
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
-  transition: background-image 0.35s ease;
-  will-change: transform;
+  overflow: hidden;
 }
 #eva-bg::after {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: var(--eva-scrim);
   pointer-events: none;
 }
 
-/* Remove solid opaque container/wrap background so full artwork shines through */
 html,
 body,
 #container,
@@ -186,9 +203,9 @@ body,
   background: transparent !important;
 }
 
-/* Clean unobstructed hero area showing full artwork (hide theme's cropped 150% masked img) */
+/* Clean unobstructed hero area */
 #header {
-  min-height: 320px !important;
+  min-height: 300px !important;
   height: 44vh !important;
   position: relative;
   background: transparent !important;
@@ -206,30 +223,44 @@ body,
 /* Frosted glass navbar */
 #header-nav {
   background: var(--eva-glass-nav) !important;
-  backdrop-filter: blur(12px) saturate(1.2);
-  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.18);
+  backdrop-filter: blur(12px) saturate(1.18);
   border-bottom: 1px solid var(--eva-glass-border);
 }
 #header-nav:hover {
   background: var(--eva-glass-strong) !important;
 }
 
-/* Frosted glass content cards, articles, sidebar & footer */
+/* One card = one glass layer (NO nested glass on .sidebar-author or #aplayer.aplayer-fixed!) */
 .post-wrap-left,
 .post-wrap-right,
 .article-inner,
 .archives-outer-wrap,
 .sidebar-widget .widget-wrap,
-.sidebar-author,
 .sidebar-wrap,
-#aplayer,
-.aplayer,
 #footer {
+  box-sizing: border-box;
   background: var(--eva-glass-bg) !important;
-  backdrop-filter: blur(14px) saturate(1.18);
-  -webkit-backdrop-filter: blur(14px) saturate(1.18);
+  -webkit-backdrop-filter: blur(14px) saturate(1.16);
+  backdrop-filter: blur(14px) saturate(1.16);
   border: 1px solid var(--eva-glass-border);
   box-shadow: var(--eva-glass-shadow) !important;
+}
+.sidebar-wrap {
+  border-radius: 8px;
+}
+.sidebar-wrap .sidebar-author,
+#mobile-nav .sidebar-wrap {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+#mobile-nav {
+  background: var(--eva-glass-strong) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 #footer {
   border-left: none;
@@ -238,7 +269,22 @@ body,
   margin-top: 28px;
 }
 
-/* High-contrast readable text inside frosted glass */
+/* Sleek thin sidebar menu border (replaces theme's thick 10px double border) */
+.sidebar-menu-link-wrap {
+  box-sizing: border-box;
+  border: 1px solid var(--color-red-3-shadow);
+  border-radius: 5px;
+  padding-block: 9px;
+}
+.sidebar-menu-link-wrap:hover {
+  border: 1px solid var(--red-1);
+}
+
+/* High-contrast text (fixes data-theme="null" light mode & 1.11:1 active link!) */
+.article-entry,
+.post-article {
+  color: var(--eva-ink);
+}
 .article-date-link,
 .article-category-link,
 .article-tag-list-link,
@@ -247,17 +293,80 @@ body,
 .sidebar-menu-link {
   color: var(--eva-text) !important;
 }
-[data-theme="light"] .article-entry,
-[data-theme="light"] .post-article {
-  color: #1f2329;
+.sidebar-menu-link-wrap.link-active,
+.sidebar-menu-link-wrap.link-active:hover {
+  background: var(--red-0) !important;
+  border-color: var(--red-0) !important;
+  opacity: 1 !important;
 }
-[data-theme="dark"] .article-entry,
-[data-theme="dark"] .post-article {
-  color: #e6e9ef;
+.sidebar-menu-link-wrap.link-active .sidebar-menu-link {
+  color: #fff !important;
+}
+#header-nav .main-nav-link-wrap,
+#header-nav .main-nav-link,
+#header-nav .nav-icon,
+.sidebar-state,
+.sidebar-menu-link,
+.sidebar-toc-wrapper a,
+.widget a,
+.widget span,
+.archive-article-title {
+  opacity: 1;
+}
+
+/* Selection & Keyboard Focus Rings synced to active pilot */
+::selection {
+  background: var(--red-1);
+  color: var(--eva-on-accent);
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--red-1);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 /* =========================================================
-   Pilot Cut-in Transition Curtain (#eva-cutin)
+   APlayer Frosted Glass & High-Contrast Lyrics/List
+   ========================================================= */
+
+#aplayer:not(.aplayer-fixed) {
+  background: var(--eva-glass-bg) !important;
+  border: 1px solid var(--eva-glass-border);
+  border-radius: 8px !important;
+  box-shadow: var(--eva-glass-shadow) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+/* Do NOT set backdrop-filter on fixed root (avoids creating a containing block!) */
+#aplayer.aplayer-fixed {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+#aplayer.aplayer-fixed .aplayer-body,
+#aplayer.aplayer-fixed .aplayer-list {
+  background: var(--eva-glass-strong) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+#aplayer .aplayer-title,
+#aplayer .aplayer-list-title,
+#aplayer .aplayer-lrc p.aplayer-lrc-current {
+  color: var(--eva-ink) !important;
+}
+#aplayer .aplayer-author,
+#aplayer .aplayer-time,
+#aplayer .aplayer-list-index,
+#aplayer .aplayer-list-author,
+#aplayer .aplayer-lrc p {
+  color: var(--eva-muted) !important;
+}
+
+/* =========================================================
+   Pilot Cut-in Transition Curtain (#eva-cutin) — Fast, No Fullscreen Blur
    ========================================================= */
 
 #eva-cutin {
@@ -272,21 +381,22 @@ body,
   justify-content: center;
   overflow: hidden;
   background: var(--eva-cutin-bg);
-  transition: opacity 0.24s ease, visibility 0.24s ease;
+  transition: opacity 180ms ease-out, visibility 0s linear 180ms;
 }
 #eva-cutin.active {
   opacity: 1;
   visibility: visible;
+  transition: opacity 120ms ease-out, visibility 0s;
 }
 #eva-cutin .cutin-backdrop {
   position: absolute;
   inset: 0;
   background-size: cover;
   background-position: center;
-  opacity: 0.28;
-  filter: blur(4px) saturate(1.25);
-  transform: scale(1.06);
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0.20;
+  filter: none;
+  transform: scale(1.035);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 #eva-cutin.active .cutin-backdrop {
   transform: scale(1);
@@ -317,15 +427,18 @@ body,
   display: flex;
   align-items: center;
   gap: 28px;
+  max-width: calc(100vw - 32px);
+  box-sizing: border-box;
   padding: 20px 36px 20px 22px;
-  background: rgba(12, 14, 20, 0.62);
+  background: rgba(12, 14, 20, 0.84);
   border: 1px solid rgba(255, 255, 255, 0.38);
   border-radius: 6px;
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   transform: translateX(-28px) skewX(-6deg);
   opacity: 0;
-  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease;
+  transition: transform 230ms cubic-bezier(0.16, 1, 0.3, 1), opacity 150ms ease-out;
 }
 #eva-cutin.active .cutin-card {
   transform: translateX(0) skewX(-6deg);
@@ -341,26 +454,28 @@ body,
   transform: skewX(6deg);
 }
 #eva-cutin .cutin-meta {
+  min-width: 0;
+  line-height: 1.4;
   color: #fff;
   font-family: var(--eva-mono);
   transform: skewX(6deg);
 }
 #eva-cutin .cutin-unit {
-  font-size: 13px;
+  font-size: clamp(10px, 2.8vw, 13px);
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.14em;
   opacity: 0.9;
 }
 #eva-cutin .cutin-name {
   margin: 6px 0 8px;
-  font-size: 28px;
+  font-size: clamp(19px, 5vw, 28px);
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
 }
 #eva-cutin .cutin-sub {
   font-size: 12px;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
   opacity: 0.85;
 }
 @media (max-width: 600px) {
@@ -382,24 +497,104 @@ body,
     width: 92px;
     height: 92px;
   }
-  #eva-cutin .cutin-name {
-    font-size: 22px;
+}
+@media (max-height: 420px) {
+  #eva-cutin .cutin-card {
+    flex-direction: row;
+    padding: 12px 18px;
+    gap: 14px;
+  }
+  #eva-cutin .cutin-avatar {
+    width: 64px;
+    height: 64px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  #eva-cutin {
-    display: none !important;
-  }
-  #eva-bg {
-    transition: none;
-  }
+
+/* =========================================================
+   Dedicated EVA 404 Error Panel
+   ========================================================= */
+
+.eva-error {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+.eva-error-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(100%, 640px);
+  box-sizing: border-box;
+  padding: clamp(28px, 6vw, 60px);
+  color: var(--eva-ink);
+  background: var(--eva-glass-strong);
+  border: 1px solid var(--eva-glass-border);
+  border-top: 5px solid var(--red-1);
+  border-radius: 8px;
+  box-shadow: var(--eva-glass-shadow);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.eva-error-mark {
+  position: absolute;
+  right: -10px;
+  bottom: -24px;
+  width: min(38%, 178px);
+  height: auto;
+  z-index: -1;
+  opacity: 0.20;
+  pointer-events: none;
+}
+.eva-error-code {
+  margin: 0 0 12px;
+  font-family: var(--eva-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--eva-text);
+}
+.eva-error-panel h1 {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 5vw, 38px);
+  line-height: 1.25;
+}
+.eva-error-panel p {
+  margin: 0 0 24px;
+  color: var(--eva-muted);
+}
+.eva-error-panel nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.eva-error-panel nav a {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 600;
+  color: #fff;
+  background: var(--red-0);
+  border: 1px solid var(--red-0);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.eva-error-panel nav a + a {
+  color: var(--eva-text);
+  background: transparent;
+  border-color: var(--red-1);
+}
+.eva-error-panel nav a:hover {
+  transform: translateY(-1px);
+  opacity: 0.9;
 }
 
 /* =========================================================
    Subtle HUD / UI Details
    ========================================================= */
 
-/* Pilot badge right below hero title */
 #header-title::after {
   content: var(--eva-badge);
   display: inline-block;
@@ -412,13 +607,12 @@ body,
   color: #fff;
   background:
     radial-gradient(circle at 11px 50%, var(--eva-dot) 0 3px, transparent 3.5px),
-    rgba(16, 18, 24, 0.62);
+    rgba(16, 18, 24, 0.64);
   border: 1px solid var(--red-2);
   border-radius: 4px;
   backdrop-filter: blur(4px);
 }
 
-/* Smooth transition when switching between pilot pages via PJAX */
 .post-wrap-left::before,
 .post-wrap-right::before,
 .article-inner::before,
@@ -430,7 +624,6 @@ body,
   transition: all 0.25s ease;
 }
 
-/* Top nav EVA pilot icons */
 #header-nav .main-nav-icon,
 #header-nav .main-nav-link-wrap img,
 .main-nav-icon.icon img {
@@ -440,7 +633,7 @@ body,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.34);
   box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
   overflow: hidden;
 }
@@ -450,7 +643,6 @@ body,
   transform: translateY(-1px);
 }
 
-/* Header title & subtitle clarity */
 #header-title h1 {
   letter-spacing: 0.06em;
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.58);
@@ -460,7 +652,6 @@ body,
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
 }
 
-/* Sleek NERV diagonal hazard hairline footer divider */
 .footer-line {
   height: 4px !important;
   opacity: 0.58 !important;
@@ -479,12 +670,10 @@ body,
   opacity: 0.85 !important;
 }
 
-/* Subtle top accent hairline on actual theme card/widget classes */
 .post-wrap-left,
 .post-wrap-right,
 .article-inner,
-.sidebar-widget .widget-wrap,
-.sidebar-author {
+.sidebar-widget .widget-wrap {
   position: relative;
   border-radius: 6px !important;
 }
@@ -505,13 +694,11 @@ body,
   opacity: 0.90;
 }
 
-/* Pilot-accented avatar ring */
 .sidebar-author img {
   border: 2px solid var(--red-1);
   box-shadow: 0 0 12px var(--color-red-3-shadow);
 }
 
-/* Crisp industrial chamfer feel on tags, categories, blockquotes */
 .article-category-link,
 .article-tag-list-link,
 .tagcloud-wrap a {
@@ -522,11 +709,11 @@ body,
   background: var(--red-5-5);
 }
 
-/* Back-to-top octagonal-style EVA badge */
 .sidebar-top {
   border-radius: 10px !important;
   border: 1px solid var(--red-3);
   background: var(--eva-glass-strong) !important;
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 .sidebar-top:hover {
@@ -545,7 +732,21 @@ body,
   animation: rotate-all 10s linear infinite !important;
 }
 
-/* Soften watermark on 404/search popup */
 .reimu-bg {
   opacity: 0.22;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #eva-cutin {
+    display: none !important;
+  }
+  .sidebar-top .sidebar-top-taichi.rotate,
+  #footer-info .footer-info-sep.rotate {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }
